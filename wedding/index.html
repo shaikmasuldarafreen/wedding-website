@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afreen & Baji — Forever Begins</title>
+
+  <!-- =============================================
+       GOOGLE FONTS — Romantic & Cinematic Choices
+       ============================================= -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@500;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Our CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =============================================
+       LOADING SCREEN — shown while page loads
+       ============================================= -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-ring"></div>
+      <div class="loader-heart">💍</div>
+      <p class="loader-text">Loading your love story...</p>
+    </div>
+  </div>
+
+  <!-- =============================================
+       FALLING ROSE PETALS CONTAINER
+       (petals are added by JavaScript)
+       ============================================= -->
+  <div id="petals-container"></div>
+
+  <!-- =============================================
+       SPARKLE CONTAINER (JS adds sparkles here)
+       ============================================= -->
+  <div id="sparkles"></div>
+
+  <!-- =============================================
+       NAVIGATION BAR
+       ============================================= -->
+  <nav id="navbar">
+    <div class="nav-logo">A <span>&</span> B</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#countdown">Countdown</a></li>
+      <li><a href="#wishes">Wishes</a></li>
+    </ul>
+    <!-- Hamburger for mobile -->
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- =============================================
+       SECTION 1 — HERO (Full Screen Slideshow)
+       ============================================= -->
+  <section id="hero">
+
+    <!-- Background image slides (JS will switch these) -->
+    <div class="hero-slides">
+      <!-- Slide 1: Deep romantic red -->
+      <div class="hero-slide active" style="background: linear-gradient(135deg, #1a0a0a 0%, #3d1010 40%, #5c1a1a 100%)"></div>
+      <!-- Slide 2: Deep gold/amber -->
+      <div class="hero-slide" style="background: linear-gradient(135deg, #0d0800 0%, #2a1800 40%, #4a2800 100%)"></div>
+      <!-- Slide 3: Deep rose/pink -->
+      <div class="hero-slide" style="background: linear-gradient(135deg, #1a0510 0%, #3d0f2a 40%, #5c1a3d 100%)"></div>
+    </div>
+
+    <!-- Overlay for depth -->
+    <div class="hero-overlay"></div>
+
+    <!-- Floating hearts (JS populates this) -->
+    <div id="hearts-container"></div>
+
+    <!-- Main hero content -->
+    <div class="hero-content">
+      <p class="hero-bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <p class="hero-subtitle fade-in-up delay-1">Together Forever</p>
+
+      <!-- Names with glow effect -->
+      <div class="hero-names fade-in-up delay-2">
+        <span class="bride-name" id="bride-name">Afreen</span>
+        <span class="ampersand">&amp;</span>
+        <span class="groom-name" id="groom-name">Baji</span>
+      </div>
+
+      <!-- Wedding info -->
+      <div class="hero-info fade-in-up delay-3">
+        <div class="hero-info-item">
+          <i class="fas fa-calendar-heart"></i>
+          <span>5th June 2026 · Friday · Nikah</span>
+        </div>
+        <div class="divider-dot">✦</div>
+        <div class="hero-info-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Nandyal, Andhra Pradesh</span>
+        </div>
+      </div>
+
+      <!-- Scroll down hint -->
+      <div class="scroll-hint fade-in-up delay-4">
+        <span>Scroll to explore</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </div>
+
+    <!-- Music Control Button -->
+    <button id="music-btn" title="Toggle Music">
+      <i class="fas fa-music" id="music-icon"></i>
+      <span id="music-label">Music</span>
+    </button>
+
+    <!-- Slide indicators -->
+    <div class="slide-indicators">
+      <span class="indicator active" onclick="goToSlide(0)"></span>
+      <span class="indicator" onclick="goToSlide(1)"></span>
+      <span class="indicator" onclick="goToSlide(2)"></span>
+    </div>
+
+  </section>
+
+  <!-- =============================================
+       SECTION 2 — LOVE STORY TIMELINE
+       ============================================= -->
+  <section id="story">
+    <div class="section-header">
+      <p class="section-label">Chapter One</p>
+      <h2 class="section-title">Our Love Story</h2>
+      <div class="title-ornament">✦ ——— 🌹 ——— ✦</div>
+    </div>
+
+    <div class="timeline">
+
+      <!-- Event 1 -->
+      <div class="timeline-item" data-animate="left">
+        <div class="timeline-icon">
+          <i class="fas fa-eye"></i>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-date">The Beginning</div>
+          <h3>First Meeting</h3>
+          <p>A glance that changed everything. Two souls met, and the universe conspired to bring them together in the most beautiful way.</p>
+          <div class="timeline-flower">🌸</div>
+        </div>
+      </div>
+
+      <!-- Event 2 -->
+      <div class="timeline-item right" data-animate="right">
+        <div class="timeline-icon">
+          <i class="fas fa-heart"></i>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-date">The Feeling</div>
+          <h3>Falling in Love</h3>
+          <p>Every conversation, every smile, every moment together made it clearer — this was not just friendship. This was destiny.</p>
+          <div class="timeline-flower">🌺</div>
+        </div>
+      </div>
+
+      <!-- Event 3 -->
+      <div class="timeline-item" data-animate="left">
+        <div class="timeline-icon">
+          <i class="fas fa-ring"></i>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-date">June 4, 2026</div>
+          <h3>Haldi Ceremony</h3>
+          <p>The golden turmeric, the laughter of family, the joy of celebration — the journey to forever officially began with love and blessings.</p>
+          <div class="timeline-flower">🌼</div>
+        </div>
+      </div>
+
+      <!-- Event 4 -->
+      <div class="timeline-item right" data-animate="right">
+        <div class="timeline-icon">
+          <i class="fas fa-mosque"></i>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-date">June 5, 2026</div>
+          <h3>Nikah — The Sacred Bond</h3>
+          <p>Under Allah's blessings, two hearts were united in the most sacred ceremony. The Nikah — a promise, a covenant, a lifetime of love.</p>
+          <div class="timeline-flower">💍</div>
+        </div>
+      </div>
+
+      <!-- Event 5 -->
+      <div class="timeline-item" data-animate="left">
+        <div class="timeline-icon">
+          <i class="fas fa-utensils"></i>
+        </div>
+        <div class="timeline-card">
+          <div class="timeline-date">June 7, 2026</div>
+          <h3>Valima — The Celebration</h3>
+          <p>Sunday, family and friends gathered to celebrate the newlyweds. Food, joy, love, and endless memories — the perfect ending to a perfect beginning.</p>
+          <div class="timeline-flower">🎉</div>
+        </div>
+      </div>
+
+      <!-- Timeline center line -->
+      <div class="timeline-line"></div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SECTION 3 — PHOTO GALLERY
+       ============================================= -->
+  <section id="gallery">
+    <div class="section-header">
+      <p class="section-label">Memories</p>
+      <h2 class="section-title">Our Moments</h2>
+      <div class="title-ornament">✦ ——— 📸 ——— ✦</div>
+    </div>
+
+    <!-- Main big slideshow -->
+    <div class="gallery-main">
+      <button class="gallery-btn prev-btn" onclick="changeSlide(-1)">&#10094;</button>
+
+      <div class="gallery-track" id="gallery-track">
+        <!-- Slides are added by JavaScript using your uploaded photos -->
+        <div class="gallery-slide active">
+          <img src="photos/photo1.jpg" alt="Wedding Photo 1" onclick="openLightbox(0)" />
+          <div class="gallery-caption">The Beginning of Forever 💍</div>
+        </div>
+        <div class="gallery-slide">
+          <img src="photos/photo2.jpg" alt="Bride Afreen" onclick="openLightbox(1)" />
+          <div class="gallery-caption">Afreen — Radiant & Beautiful 🌸</div>
+        </div>
+        <div class="gallery-slide">
+          <img src="photos/photo3.jpg" alt="Together" onclick="openLightbox(2)" />
+          <div class="gallery-caption">Together, Always 🌿</div>
+        </div>
+        <div class="gallery-slide">
+          <img src="photos/photo4.jpg" alt="Bride Ceremony" onclick="openLightbox(3)" />
+          <div class="gallery-caption">Afreen — The Beautiful Bride 👰</div>
+        </div>
+        <div class="gallery-slide">
+          <img src="photos/photo5.jpg" alt="Nikah Ceremony" onclick="openLightbox(4)" />
+          <div class="gallery-caption">Sacred Nikah Ceremony 💍</div>
+        </div>
+      </div>
+
+      <button class="gallery-btn next-btn" onclick="changeSlide(1)">&#10095;</button>
+    </div>
+
+    <!-- Thumbnail row -->
+    <div class="thumbnails" id="thumbnails">
+      <div class="thumb active" onclick="goToGallerySlide(0)">
+        <img src="photos/photo1.jpg" alt="Thumb 1" />
+      </div>
+      <div class="thumb" onclick="goToGallerySlide(1)">
+        <img src="photos/photo2.jpg" alt="Thumb 2" />
+      </div>
+      <div class="thumb" onclick="goToGallerySlide(2)">
+        <img src="photos/photo3.jpg" alt="Thumb 3" />
+      </div>
+      <div class="thumb" onclick="goToGallerySlide(3)">
+        <img src="photos/photo4.jpg" alt="Thumb 4" />
+      </div>
+      <div class="thumb" onclick="goToGallerySlide(4)">
+        <img src="photos/photo5.jpg" alt="Thumb 5" />
+      </div>
+    </div>
+
+    <!-- Photo counter -->
+    <div class="gallery-counter">
+      <span id="current-slide">1</span> / <span id="total-slides">5</span>
+    </div>
+  </section>
+
+  <!-- =============================================
+       LIGHTBOX (popup when clicking a photo)
+       ============================================= -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+      <button class="lightbox-nav prev" onclick="lightboxNav(-1)">&#10094;</button>
+      <img id="lightbox-img" src="" alt="Photo" />
+      <button class="lightbox-nav next" onclick="lightboxNav(1)">&#10095;</button>
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- =============================================
+       SECTION 4 — COUNTDOWN TIMER
+       ============================================= -->
+  <section id="countdown">
+    <div class="countdown-bg"></div>
+    <div class="section-header">
+      <p class="section-label">The Big Day</p>
+      <h2 class="section-title">Counting Down to Forever</h2>
+      <div class="title-ornament">✦ ——— ⏳ ——— ✦</div>
+    </div>
+
+    <div class="countdown-boxes">
+      <div class="countdown-box">
+        <div class="countdown-number" id="cd-days">00</div>
+        <div class="countdown-label">Days</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-box">
+        <div class="countdown-number" id="cd-hours">00</div>
+        <div class="countdown-label">Hours</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-box">
+        <div class="countdown-number" id="cd-mins">00</div>
+        <div class="countdown-label">Minutes</div>
+      </div>
+      <div class="countdown-sep">:</div>
+      <div class="countdown-box">
+        <div class="countdown-number" id="cd-secs">00</div>
+        <div class="countdown-label">Seconds</div>
+      </div>
+    </div>
+
+    <p class="countdown-quote">"Every second brings us closer to forever"</p>
+  </section>
+
+  <!-- =============================================
+       SECTION 5 — WISHES / MESSAGES
+       ============================================= -->
+  <section id="wishes">
+    <div class="section-header">
+      <p class="section-label">From the Heart</p>
+      <h2 class="section-title">Leave Your Wishes</h2>
+      <div class="title-ornament">✦ ——— 💌 ——— ✦</div>
+    </div>
+
+    <!-- Wish Form -->
+    <div class="wish-form-container">
+      <div class="wish-form">
+        <div class="form-group">
+          <label for="wish-name">Your Name</label>
+          <input type="text" id="wish-name" placeholder="e.g. Aunt Fatima" maxlength="40" />
+        </div>
+        <div class="form-group">
+          <label for="wish-message">Your Wish</label>
+          <textarea id="wish-message" placeholder="Write a beautiful wish for the couple..." maxlength="200"></textarea>
+        </div>
+        <button class="wish-submit" onclick="saveWish()">
+          <i class="fas fa-paper-plane"></i> Send Wish
+        </button>
+      </div>
+    </div>
+
+    <!-- Wishes Display -->
+    <div class="wishes-grid" id="wishes-grid">
+      <!-- Wishes loaded from localStorage by JavaScript -->
+    </div>
+
+    <p class="wishes-empty" id="wishes-empty">Be the first to leave a wish! 💌</p>
+  </section>
+
+  <!-- =============================================
+       FAMILY SECTION
+       ============================================= -->
+  <section id="families">
+    <div class="section-header">
+      <p class="section-label">With Blessings From</p>
+      <h2 class="section-title">Our Families</h2>
+      <div class="title-ornament">✦ ——— 🌹 ——— ✦</div>
+    </div>
+
+    <div class="families-grid">
+      <div class="family-card" data-animate="left">
+        <div class="family-badge">The Bride</div>
+        <h3 class="family-name">Afreen</h3>
+        <div class="family-members">
+          <div class="family-member"><span class="role">Father</span><span class="name">Shaik Masuldar Khaleel</span></div>
+          <div class="family-member"><span class="role">Mother</span><span class="name">Shaik Masuldar Jainabi</span></div>
+          <div class="family-member"><span class="role">Brother</span><span class="name">Shaik Masuldar Akhil</span></div>
+        </div>
+        <div class="family-profession">👩‍🔬 Lab Professional</div>
+      </div>
+
+      <div class="family-heart">💕</div>
+
+      <div class="family-card" data-animate="right">
+        <div class="family-badge">The Groom</div>
+        <h3 class="family-name">Baji</h3>
+        <div class="family-members">
+          <div class="family-member"><span class="role">Father</span><span class="name">Shaik Basha</span></div>
+          <div class="family-member"><span class="role">Mother</span><span class="name">Shaik Apserunisa</span></div>
+          <div class="family-member"><span class="role">Brother</span><span class="name">Shaik Althaf</span></div>
+          <div class="family-member"><span class="role">uncle</span><span class="name">Shazid</span></div>
+          <div class="family-member"><span class="role">Aunty</span><span class="name">Namira</span></div>
+          <div class="family-member"><span class="role">cousin</span><span class="name">Arfan</span></div>
+          <div class="family-member"><span class="role">cousin</span><span class="name">Rehan</span></div>
+        </div>
+        <div class="family-profession">⚒️ Gold Smith</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+       ============================================= -->
+  <footer id="footer">
+    <div class="footer-content">
+      <div class="footer-names">Afreen <span>&amp;</span> Baji</div>
+      <p class="footer-date">Nikah · 5th June 2026 · Friday</p>
+      <p class="footer-verse">"And He placed between you affection and mercy." — Quran 30:21</p>
+      <div class="footer-hearts">💍 🌸 🤍 🌹 💫</div>
+    </div>
+  </footer>
+
+  <!-- Our JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
