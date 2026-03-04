@@ -548,3 +548,7 @@ if (galleryEl) {
    ================================================ */
 console.log('%c💍 Afreen & Baji Wedding Website', 'color: #d4a54a; font-size: 18px; font-family: cursive;');
 console.log('%cMay Allah bless this marriage with love and happiness! 🌹', 'color: #c8536a; font-size: 14px;');
+function playMusic() {
+    var music = document.getElementById("bg-music");
+    music.play();
+}
